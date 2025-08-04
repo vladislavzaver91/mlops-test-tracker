@@ -3,7 +3,6 @@ import { Geist, Geist_Mono } from 'next/font/google'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import './globals.css'
-import { initDb } from '../lib/db'
 
 const geistSans = Geist({
 	variable: '--font-geist-sans',
@@ -14,8 +13,6 @@ const geistMono = Geist_Mono({
 	variable: '--font-geist-mono',
 	subsets: ['latin'],
 })
-
-initDb()
 
 export const metadata = {
 	title: 'MLOps Test Tracker',

@@ -1,15 +1,19 @@
 import sqlite3 from 'sqlite3'
-import { open } from 'sqlite'
+import { Database, open } from 'sqlite'
 
-export async function getDb() {
-	return open({
-		filename: '../experiments.db',
+export async function getDb(): Promise<Database> {
+	const db = await open({
+		filename:
+			process.env.NODE_ENV === 'production'
+				? '/tmp/experiments.db'
+				: '../experiments.db',
 		driver: sqlite3.Database,
 	})
+	await initDb(db)
+	return db
 }
 
-export async function initDb() {
-	const db = await getDb()
+async function initDb(db: Database) {
 	await db.exec(`
     CREATE TABLE IF NOT EXISTS experiments (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -28,5 +32,4 @@ export async function initDb() {
     CREATE INDEX IF NOT EXISTS idx_experiment_id ON experiments (experiment_id);
     CREATE INDEX IF NOT EXISTS idx_metric_name ON experiments (metric_name);
   `)
-	await db.close()
 }
