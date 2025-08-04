@@ -1,25 +1,25 @@
 import { NextResponse } from 'next/server'
 import { getDb } from '../../../lib/db'
+import { Database } from 'sqlite'
+import { ExperimentRow, MetricRow } from '../../types'
 
 export async function GET() {
 	try {
-		const db = await getDb()
+		const db: Database = await getDb()
 		const [metricsResult, experimentsResult] = await Promise.all([
-			db.all(
+			db.all<MetricRow[]>(
 				'SELECT DISTINCT metric_name FROM experiments WHERE metric_name IS NOT NULL'
 			),
-			db.all(
+			db.all<ExperimentRow[]>(
 				'SELECT DISTINCT experiment_id FROM experiments WHERE experiment_id IS NOT NULL'
 			),
 		])
 
 		const metrics = metricsResult
-			// eslint-disable-next-line @typescript-eslint/no-explicit-any
-			.map((row: any) => row.metric_name)
+			.map((row: MetricRow) => row.metric_name)
 			.filter(Boolean)
 		const experiments = experimentsResult
-			// eslint-disable-next-line @typescript-eslint/no-explicit-any
-			.map((row: any) => row.experiment_id)
+			.map((row: ExperimentRow) => row.experiment_id)
 			.filter(Boolean)
 
 		console.log('Metadata result:', { metrics, experiments })

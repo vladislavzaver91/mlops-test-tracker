@@ -6,14 +6,14 @@ export async function DELETE(request: Request) {
 		const { id } = await request.json()
 		if (!id) {
 			return NextResponse.json(
-				{ error: 'ID пользователя обязателен' },
+				{ error: 'User ID is mandatory' },
 				{ status: 400 }
 			)
 		}
 		const db = await getDb()
 		await (await db.prepare('DELETE FROM users WHERE id = ?')).run(id)
-		return NextResponse.json({ message: 'Аккаунт удалён' })
+		return NextResponse.json({ message: 'Account deleted' })
 	} catch (error) {
-		return NextResponse.json({ error: 'Ошибка сервера' }, { status: 500 })
+		return NextResponse.json({ error: 'Server error' }, { status: 500 })
 	}
 }

@@ -7,7 +7,7 @@ export async function POST(request: Request) {
 		const { name, password } = await request.json()
 		if (!name || !password) {
 			return NextResponse.json(
-				{ error: 'Имя и пароль обязательны' },
+				{ error: 'Name and password required' },
 				{ status: 400 }
 			)
 		}
@@ -15,19 +15,16 @@ export async function POST(request: Request) {
 		const db = await getDb()
 		const user = await db.get('SELECT * FROM users WHERE name = ?', [name])
 		if (!user) {
-			return NextResponse.json(
-				{ error: 'Пользователь не найден' },
-				{ status: 401 }
-			)
+			return NextResponse.json({ error: 'User not found' }, { status: 401 })
 		}
 
 		const isPasswordValid = await bcrypt.compare(password, user.password)
 		if (!isPasswordValid) {
-			return NextResponse.json({ error: 'Неверный пароль' }, { status: 401 })
+			return NextResponse.json({ error: 'Incorrect password' }, { status: 401 })
 		}
 
 		return NextResponse.json({
-			message: 'Успешный вход',
+			message: 'Successful entry',
 			user: {
 				id: user.id,
 				name: user.name,
@@ -37,6 +34,6 @@ export async function POST(request: Request) {
 		})
 	} catch (error) {
 		console.error('Login error:', error)
-		return NextResponse.json({ error: 'Ошибка сервера' }, { status: 500 })
+		return NextResponse.json({ error: 'Server error' }, { status: 500 })
 	}
 }

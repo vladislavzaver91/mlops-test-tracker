@@ -7,7 +7,7 @@ export async function POST(request: Request) {
 		const { name, email, phone, password } = await request.json()
 		if (!name || !email || !phone || !password) {
 			return NextResponse.json(
-				{ error: 'Все поля обязательны' },
+				{ error: 'All fields are required' },
 				{ status: 400 }
 			)
 		}
@@ -18,7 +18,7 @@ export async function POST(request: Request) {
 		])
 		if (existingUser) {
 			return NextResponse.json(
-				{ error: 'Пользователь с таким email уже существует' },
+				{ error: 'A user with this email address already exists' },
 				{ status: 400 }
 			)
 		}
@@ -29,9 +29,9 @@ export async function POST(request: Request) {
 			[name, email, phone, hashedPassword]
 		)
 
-		return NextResponse.json({ message: 'Регистрация успешна' })
+		return NextResponse.json({ message: 'Registration successful' })
 	} catch (error) {
 		console.error('Registration error:', error)
-		return NextResponse.json({ error: 'Ошибка сервера' }, { status: 500 })
+		return NextResponse.json({ error: 'Server error' }, { status: 500 })
 	}
 }

@@ -27,3 +27,11 @@ export interface NavItem {
 	icon: JSX.Element
 	section: SectionType
 }
+
+export interface MetricRow {
+	metric_name: string
+}
+
+export interface ExperimentRow {
+	experiment_id: string
+}

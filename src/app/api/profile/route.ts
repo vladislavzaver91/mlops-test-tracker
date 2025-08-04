@@ -7,7 +7,7 @@ export async function PUT(request: Request) {
 		const { id, name, email, phone, password } = await request.json()
 		if (!id || !name || !email || !phone) {
 			return NextResponse.json(
-				{ error: 'Все поля обязательны' },
+				{ error: 'All fields are required' },
 				{ status: 400 }
 			)
 		}
@@ -17,7 +17,7 @@ export async function PUT(request: Request) {
 		).get(email, id)
 		if (existingUser) {
 			return NextResponse.json(
-				{ error: 'Email уже используется' },
+				{ error: 'Email is already in use' },
 				{ status: 400 }
 			)
 		}
@@ -35,8 +35,8 @@ export async function PUT(request: Request) {
 				)
 			).run(name, email, phone, id)
 		}
-		return NextResponse.json({ message: 'Профиль обновлён' })
+		return NextResponse.json({ message: 'Profile updated' })
 	} catch (error) {
-		return NextResponse.json({ error: 'Ошибка сервера' }, { status: 500 })
+		return NextResponse.json({ error: 'Server error' }, { status: 500 })
 	}
 }
